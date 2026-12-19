@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../schemas/work-item.schema.json",
+  "id": "044",
+  "title": "Dependency Modernization and Security Remediation",
+  "status": "active",
+  "owner_scope": "desktop",
+  "affected_scopes": [
+    "work",
+    "desktop",
+    "ui",
+    "backend",
+    "security",
+    "release",
+    "docs",
+    "tooling",
+    "governance",
+    "evidence",
+    "audit"
+  ],
+  "depends_on": [
+    "043"
+  ],
+  "provenance": "concrete",
+  "preflight": {
+    "created_before_work_started": true,
+    "created_at": "2026-12-19T20:53:27Z",
+    "note": "Recorded before modifying dependency pins, lockfile, installer policy, or application compatibility code."
+  },
+  "acceptance_criteria": [
+    {
+      "id": "DMS-001",
+      "text": "Identify and classify the exact deprecated, vulnerable and stale dependency graph; select supported compatibility-preserving direct upgrades and reviewed transitive remediations.",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DMS-002",
+      "text": "Eliminate actionable deprecations and high/critical audit findings without blanket suppressions, unsafe overrides, or unnecessary Electron-only architectural growth. Document any externally blocked residual with evidence.",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DMS-003",
+      "text": "Explicitly review and constrain dependency installation scripts; preserve authenticated packaging, update, and release gates.",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DMS-004",
+      "text": "Pass clean install, full source regression, RepoPact governance and dependency audits with reproducible evidence; do not claim native package qualification without actual Windows evidence.",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DMS-005",
+      "text": "Requalify unsigned packaged Windows behavior, including installer contents and launch, before promoting the candidate; retain Tauri retirement gate and record rollback.",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "created": "2026-12-19",
+  "updated": "2026-12-19"
+}
