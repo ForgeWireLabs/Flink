@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/evidence-run.schema.json",
+  "id": "20261219-wi044-source-remediation",
+  "timestamp": "2026-12-19T21:02:00Z",
+  "work_item": "044",
+  "result": "passed",
+  "provenance": "concrete",
+  "criteria": [
+    "DMS-001",
+    "DMS-002",
+    "DMS-003",
+    "DMS-004"
+  ],
+  "summary": "Bounded source and dependency remediation qualified; production audit zero, full audit zero high/critical and 11 moderate installer-tool findings. Windows cross-built unpacked contents verified; native installer and launch separately pending.",
+  "commands": [
+    {
+      "command": "git write-tree (reconstructed WI043 baseline)",
+      "exit_code": 0,
+      "summary": "5ccdf193135c1b0e2a71a979c4777fcdd1f08975 matches merged source."
+    },
+    {
+      "command": "npm audit --json; npm audit --omit=dev --json (baseline)",
+      "exit_code": 1,
+      "summary": "29 full findings: 3 critical, 10 high, 16 moderate. Production 5: 2 high, 3 moderate."
+    },
+    {
+      "command": "npm install --package-lock-only --ignore-scripts; npm update --package-lock-only --ignore-scripts",
+      "exit_code": 0,
+      "summary": "Resolve exact stable upgrades and transitive lock; scripts disabled only for dependency evaluation, not qualification."
+    },
+    {
+      "command": "npm ci --no-audit --no-fund (npm 12.2.3, committed strict exact-version policy)",
+      "exit_code": 0,
+      "summary": "373 packages installed; no unknown script admission warnings. Five upstream deprecations still visible."
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "summary": "232 renderer and 463 Node tests passed, zero failed, one opt-in test skipped; three new policy/archive tests included."
+    },
+    {
+      "command": "npm run scan:deps; npm run scan:deps:production",
+      "exit_code": 0,
+      "summary": "Full graph 0 high/critical, 11 moderate; production 0 findings."
+    },
+    {
+      "command": "npm run release:check; node security.js",
+      "exit_code": 0,
+      "summary": "Preflight and secret scan passed."
+    },
+    {
+      "command": "electron-builder -c builder.json --dir --linux --publish never",
+      "exit_code": 0,
+      "summary": "Actual configured Linux unpacked package built; runtime modules and backend present."
+    },
+    {
+      "command": "node --test packaging.test.js dependency-policy.test.js (cross-built Windows archive present)",
+      "exit_code": 0,
+      "summary": "8 tests passed; Windows unpacked assembly verified, runtime modules and backend unpacked and .npmrc excluded."
+    },
+    {
+      "command": "repopact dashboard; python .local/validate_system.py; git diff --check",
+      "exit_code": 0,
+      "summary": "RepoPact 4.0.0 and Flink local checks passed."
+    },
+    {
+      "command": "sh .githooks/pre-push (npm 12.2.3, RepoPact 4.0.0)",
+      "exit_code": 0,
+      "summary": "Final existing pre-push gate passed with Windows cross-built archive present: 232 renderer + 463 Node tests, one opt-in skipped and zero failures."
+    }
+  ],
+  "artifacts": [
+    "evidence/artifacts/20261219-wi044-dependency-remediation.md"
+  ],
+  "environment": {
+    "platform": "Linux x86_64 isolated source and cross-build qualification",
+    "node": "24.24.0",
+    "npm": "12.2.3",
+    "repopact": "4.0.0",
+    "limitations": "Native Windows NSIS and launch not qualified; five transitive deprecations and 11 moderate installer-only findings remain; package output not distributed; no live-provider tests or installed host changes."
+  }
+}

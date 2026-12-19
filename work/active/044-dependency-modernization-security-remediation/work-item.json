@@ -30,26 +30,34 @@
     {
       "id": "DMS-001",
       "text": "Identify and classify the exact deprecated, vulnerable and stale dependency graph; select supported compatibility-preserving direct upgrades and reviewed transitive remediations.",
-      "state": "pending",
-      "evidence": []
+      "state": "satisfied",
+      "evidence": [
+        "20261219-wi044-source-remediation"
+      ]
     },
     {
       "id": "DMS-002",
       "text": "Eliminate actionable deprecations and high/critical audit findings without blanket suppressions, unsafe overrides, or unnecessary Electron-only architectural growth. Document any externally blocked residual with evidence.",
-      "state": "pending",
-      "evidence": []
+      "state": "satisfied",
+      "evidence": [
+        "20261219-wi044-source-remediation"
+      ]
     },
     {
       "id": "DMS-003",
       "text": "Explicitly review and constrain dependency installation scripts; preserve authenticated packaging, update, and release gates.",
-      "state": "pending",
-      "evidence": []
+      "state": "satisfied",
+      "evidence": [
+        "20261219-wi044-source-remediation"
+      ]
     },
     {
       "id": "DMS-004",
       "text": "Pass clean install, full source regression, RepoPact governance and dependency audits with reproducible evidence; do not claim native package qualification without actual Windows evidence.",
-      "state": "pending",
-      "evidence": []
+      "state": "satisfied",
+      "evidence": [
+        "20261219-wi044-source-remediation"
+      ]
     },
     {
       "id": "DMS-005",

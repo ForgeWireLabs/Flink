@@ -6,6 +6,14 @@ versions tracked in `VERSION` and `Electron/package.json`.
 
 ## [Unreleased]
 
+### Dependency security and tooling
+- WI044 updates the Electron baseline, updater, renderer, parser, HTTP client,
+  compiler and tests to current stable versions; the lockfile pins exact
+  releases and npm lifecycle scripts require explicit version-specific review.
+  Security-patched archive and version-comparison dependencies have focused
+  compatibility checks. Legacy installer-only warnings are tracked explicitly;
+  the Tauri retirement and signed-distribution gates remain unchanged.
+
 ### Maintenance
 - RepoPact governance tooling is pinned to 4.0.0 (WI043). The matching native
   engine uses protocol v2 and Python 3.11 or newer; use the documented

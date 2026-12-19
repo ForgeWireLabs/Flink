@@ -64,7 +64,9 @@
         "Electron/builder.json",
         "Electron/assets/**",
         "Electron/package*.json",
-        "Tauri/**"
+        "Tauri/**",
+        "Electron/.npmrc",
+        "Electron/dependency-policy.test.js"
       ],
       "owner": "desktop-agent"
     },
@@ -73,7 +75,8 @@
       "paths": [
         "Electron/backend/src/**",
         "Electron/onboarding.js",
-        "Electron/onboarding.test.js"
+        "Electron/onboarding.test.js",
+        "Electron/backend/tsconfig.json"
       ],
       "owner": "backend-agent"
     },
