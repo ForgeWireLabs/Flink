@@ -6,6 +6,12 @@ versions tracked in `VERSION` and `Electron/package.json`.
 
 ## [Unreleased]
 
+### Maintenance
+- RepoPact governance tooling is pinned to 4.0.0 (WI043). The matching native
+  engine uses protocol v2 and Python 3.11 or newer; use the documented
+  quiesce, backup, and recovery procedure for existing checkouts. The local
+  validator still enforces ForgeLink-specific schema-ladder and link/date checks.
+
 ### Changed
 - ForgeLink product identity and communications-platform narrative alignment
   (work item 042): established `docs/product-definition.md` as the canonical

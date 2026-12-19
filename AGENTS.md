@@ -14,12 +14,16 @@ contracts (e.g. under `work/`) refine this root contract but cannot weaken it.
 
 ## Governed with RepoPact
 
-ForgeLink is governed with [RepoPact](https://github.com/ForgeWireLabs/repopact),
-consumed as a pinned upstream package (`3.0.2`, pinned in
-`requirements-repopact.txt`; decision 0015). Validate with `python .local/validate_system.py` (it runs `repopact validate`
-plus ForgeLink's local checks). Run `pip install -r requirements-repopact.txt` on a
-fresh clone first. Derived artifacts (`audits/reports/dashboard.md`) are generated,
-never hand-edited.
+ForgeLink is governed with [RepoPact Core](https://github.com/ForgeWireLabs/repopact-core),
+consumed as the exact published `4.0.0` package (decision 0019; pin in
+`requirements-repopact.txt`). Use Python 3.11 or newer and the matched native
+engine supplied by the package; never mix RepoPact writer versions. Validate
+with `python .local/validate_system.py`, which runs the authoritative native
+validation and the ForgeLink-only checks. On a fresh clone use
+`python -m pip install -r requirements-repopact.txt`. Before migrating an
+existing checkout follow [the upgrade and recovery procedure](docs/repopact-upgrade.md).
+Derived artifacts (`audits/reports/dashboard.md`) are generated with
+`repopact dashboard --root .`, never hand-edited.
 
 `schemas/` stay in-repo — RepoPact validates against this repository's own contracts.
 There are no vendored validator patches; the preflight guard is an upstream opt-in

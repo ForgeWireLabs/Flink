@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/evidence-run.schema.json",
+  "id": "20261219-wi043-repopact-4-0-0",
+  "timestamp": "2026-12-19T20:28:58Z",
+  "work_item": "043",
+  "result": "passed",
+  "provenance": "concrete",
+  "criteria": [
+    "RP400-001",
+    "RP400-002",
+    "RP400-003",
+    "RP400-004"
+  ],
+  "summary": "Exact RepoPact 4.0.0 source qualification on the reconstructed Flink tree. Package hash matched the public release; all governance checks and existing pre-push gate passed. No application source, frozen surface, existing work status, or installed operator checkout changed.",
+  "commands": [
+    {
+      "command": "git add -f .; git write-tree",
+      "exit_code": 0,
+      "summary": "Exact reconstruction of the 486-blob upstream source tree: ff313613cf548fbc97bb47464aeabaf95e19e459 at 06be2fe26812e980d82766297fee475ad5538736."
+    },
+    {
+      "command": "python -m pip install repopact==4.0.0; python -m pip install -r requirements-repopact.txt; python -m pip check",
+      "exit_code": 0,
+      "summary": "Exact 4.0.0 and declared dependencies installed in isolated Python 3.12.16 environment; no broken requirements."
+    },
+    {
+      "command": "python -m pip download --no-deps repopact==4.0.0; sha256sum repopact-4.0.0-py3-none-manylinux_2_39_x86_64.whl",
+      "exit_code": 0,
+      "summary": "Wheel SHA256 656b4727f8b5b1d5e1ebcef16f686326faac01292ae6ba389015d19028996f29 matches official GitHub v4.0.0 release asset."
+    },
+    {
+      "command": "repopact work mutation-status",
+      "exit_code": 0,
+      "summary": "Clear, no receipts and no unknown artifacts in isolated qualification checkout."
+    },
+    {
+      "command": "repopact validate (untouched baseline)",
+      "exit_code": 1,
+      "summary": "Exactly 19 expired audit-scope diagnostics and one stale generated-dashboard diagnostic; treated as real governance drift."
+    },
+    {
+      "command": "repopact dashboard; repopact validate; python .local/validate_system.py",
+      "exit_code": 0,
+      "summary": "After audit contract/ledger review and migration, native validation, schema ladder, and markdown link/date gates passed."
+    },
+    {
+      "command": "python .local/test_validate_system.py",
+      "exit_code": 0,
+      "summary": "Three regression tests passed; pin disagreement, prior or missing package fail closed; matching package invokes authoritative validator."
+    },
+    {
+      "command": "repopact validate (deliberately stale dashboard)",
+      "exit_code": 1,
+      "summary": "Expected dashboard.stale diagnostic; regenerated with repopact dashboard and byte-compared to the prior canonical output."
+    },
+    {
+      "command": "ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci --no-audit --no-fund; sh .githooks/pre-push",
+      "exit_code": 0,
+      "summary": "Complete existing pre-push gate: 232 renderer tests, 460 Node tests passed, one skipped, zero failed; tracked renderer build output unchanged. Installation showed existing transitive npm deprecation warnings; not addressed by governance-only migration."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "summary": "No whitespace errors in source migration."
+    }
+  ],
+  "artifacts": [
+    "evidence/artifacts/20261219-wi043-audit-contract-review.md",
+    "docs/repopact-upgrade.md",
+    "decisions/0019-repopact-4-0-0-protocol-migration.md"
+  ],
+  "environment": {
+    "platform": "Linux x86_64 isolated source qualification",
+    "python": "3.12.16",
+    "node": "24.24.0",
+    "repopact": "4.0.0",
+    "upstream_release": "https://github.com/ForgeWireLabs/repopact-core/releases/tag/v4.0.0",
+    "upstream_source": "fc7694d6722c79a8a085d6351b342e04b135b646",
+    "limitations": "No live provider calls, installed host migration, Windows/macOS product tests, or application packaging. No dependency modernization beyond RepoPact; npm install reported pre-existing transitive deprecations."
+  }
+}

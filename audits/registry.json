@@ -5,172 +5,181 @@
       "path": ".",
       "owner": "governance-owner",
       "contract": "AGENTS.md",
-      "last_reviewed": "2026-06-22",
-      "next_review": "2026-09-23",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-22",
       "alignment": "current",
-      "notes": "ForgeLink root contract; RepoPact 1.8.0 vendored around it."
+      "notes": "Root contract: immutable published RepoPact 4.0.0 package, matched engine, retained local checks and governance schemas. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/active/011-production-readiness",
       "owner": "planning-agent",
       "contract": "work/active/011-production-readiness/AGENTS.md",
-      "last_reviewed": "2026-06-17",
-      "next_review": "2026-09-17",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-21",
       "alignment": "current",
-      "notes": "Production-readiness initiative (migrated from pre-ledger todos/001 to work item 011) carries its own scoped contract and _audit companion."
+      "notes": "Production-readiness initiative (migrated from pre-ledger todos/001 to work item 011) carries its own scoped contract and _audit companion. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/015-communication-channels-and-voice",
       "owner": "planning-agent",
       "contract": "work/completed/015-communication-channels-and-voice/AGENTS.md",
-      "last_reviewed": "2026-06-22",
-      "next_review": "2026-09-22",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-21",
       "alignment": "current",
-      "notes": "Completed communications/voice arc; scoped contract retained under completed work."
+      "notes": "Completed communications/voice arc; scoped contract retained under completed work. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/016-agent-human-governance",
       "owner": "planning-agent",
       "contract": "work/completed/016-agent-human-governance/AGENTS.md",
-      "last_reviewed": "2026-06-18",
-      "next_review": "2026-09-18",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-21",
       "alignment": "current",
-      "notes": "Completed agent-human governance arc; scoped contract retained under completed work."
+      "notes": "Completed agent-human governance arc; scoped contract retained under completed work. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/017-operator-cockpit-and-native-experience",
       "owner": "planning-agent",
       "contract": "work/completed/017-operator-cockpit-and-native-experience/AGENTS.md",
-      "last_reviewed": "2026-06-29",
-      "next_review": "2026-09-29",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-21",
       "alignment": "current",
-      "notes": "Completed operator cockpit and native experience arc; all 21 OCX criteria satisfied; scoped contract retained under completed work."
+      "notes": "Completed operator cockpit and native experience arc; all 21 OCX criteria satisfied; scoped contract retained under completed work. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/030-tauri-shared-shell-and-electron-retirement",
       "owner": "planning-agent",
       "contract": "work/completed/030-tauri-shared-shell-and-electron-retirement/AGENTS.md",
-      "last_reviewed": "2026-07-10",
-      "next_review": "2026-10-10",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-21",
       "alignment": "current",
-      "notes": "Completed Tauri 2 shared-shell foundation and Electron-retirement gate; scoped contract retained under completed work. Actual production parity and Electron removal are owned by active work item 032."
+      "notes": "Completed Tauri 2 shared-shell foundation and Electron-retirement gate; scoped contract retained under completed work. Actual production parity and Electron removal are owned by active work item 032. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/active/031-linked-node-metadata-transport-and-trust-hardening",
       "owner": "planning-agent",
       "contract": "work/active/031-linked-node-metadata-transport-and-trust-hardening/AGENTS.md",
-      "last_reviewed": "2026-07-10",
-      "next_review": "2026-10-10",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-21",
       "alignment": "current",
-      "notes": "Active metadata-only linked-node transport and trust-hardening arc; private communication-data movement remains disabled."
+      "notes": "Active metadata-only linked-node transport and trust-hardening arc; private communication-data movement remains disabled. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/active/032-tauri-production-parity-and-electron-retirement",
       "owner": "planning-agent",
       "contract": "work/active/032-tauri-production-parity-and-electron-retirement/AGENTS.md",
-      "last_reviewed": "2026-07-10",
-      "next_review": "2026-10-10",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-21",
       "alignment": "current",
-      "notes": "Active Tauri production-parity and Electron-retirement arc; Electron removal remains gated on recorded parity, release, rollback, and data-safety evidence."
+      "notes": "Active Tauri production-parity and Electron-retirement arc; Electron removal remains gated on recorded parity, release, rollback, and data-safety evidence. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/033-canonical-dashboard-integrity",
       "owner": "planning-agent",
       "contract": "work/completed/033-canonical-dashboard-integrity/AGENTS.md",
-      "last_reviewed": "2026-07-18",
-      "next_review": "2026-10-16",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Completed canonical generated-dashboard validation, immutable RepoPact pin, deterministic failure proof, and adoption closeout."
+      "notes": "Completed canonical generated-dashboard validation, immutable RepoPact pin, deterministic failure proof, and adoption closeout. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/034-repopact-2-2-0-formal-release",
       "owner": "planning-agent",
       "contract": "work/completed/034-repopact-2-2-0-formal-release/AGENTS.md",
-      "last_reviewed": "2026-07-18",
-      "next_review": "2026-10-16",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Completed formal RepoPact 2.2.0 PyPI adoption, public package verification, governed validation, and closeout."
+      "notes": "Completed formal RepoPact 2.2.0 PyPI adoption, public package verification, governed validation, and closeout. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/035-first-class-telnyx-integration",
       "owner": "planning-agent",
       "contract": "work/completed/035-first-class-telnyx-integration/AGENTS.md",
-      "last_reviewed": "2026-07-22",
-      "next_review": "2026-10-20",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Completed first-class Telnyx SMS/MMS integration; scoped contract retained with secure settings, validation, selection, webhook, shared-shell, and evidence boundaries."
+      "notes": "Completed first-class Telnyx SMS/MMS integration; scoped contract retained with secure settings, validation, selection, webhook, shared-shell, and evidence boundaries. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/036-provider-specific-communications-experience",
       "owner": "planning-agent",
       "contract": "work/completed/036-provider-specific-communications-experience/AGENTS.md",
-      "last_reviewed": "2026-07-22",
-      "next_review": "2026-10-20",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Completed provider-specific shared cockpit experience with distinct local-only, Twilio, and Telnyx onboarding, capabilities, health, selected-edge context, and evidence boundaries."
+      "notes": "Completed provider-specific shared cockpit experience with distinct local-only, Twilio, and Telnyx onboarding, capabilities, health, selected-edge context, and evidence boundaries. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/active/037-telnyx-production-hardening-and-expansion",
       "owner": "planning-agent",
       "contract": "work/active/037-telnyx-production-hardening-and-expansion/AGENTS.md",
-      "last_reviewed": "2026-07-22",
-      "next_review": "2026-10-20",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Active Telnyx production-hardening, operations, capability-expansion, and approval-aware ForgeLink MCP/Fabric integration arc; provider secrets and send authority remain in ForgeLink."
+      "notes": "Active Telnyx production-hardening, operations, capability-expansion, and approval-aware ForgeLink MCP/Fabric integration arc; provider secrets and send authority remain in ForgeLink. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/active/039-shared-node-identity-and-transport-contract",
       "owner": "planning-agent",
       "contract": "work/active/039-shared-node-identity-and-transport-contract/AGENTS.md",
-      "last_reviewed": "2026-07-31",
-      "next_review": "2026-10-29",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Active shared node identity and bounded transport contract arc consumed by ForgeLink and ForgeWire Fabric; ships no connectivity backend, claims no off-LAN reachability, and is subordinate to work items 031, 032, and 037."
+      "notes": "Active shared node identity and bounded transport contract arc consumed by ForgeLink and ForgeWire Fabric; ships no connectivity backend, claims no off-LAN reachability, and is subordinate to work items 031, 032, and 037. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "Tauri",
       "owner": "desktop-agent",
       "contract": "Tauri/AGENTS.md",
-      "last_reviewed": "2026-07-03",
-      "next_review": "2026-10-03",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-21",
       "alignment": "current",
-      "notes": "Tauri 2 desktop/mobile shell scaffold; reuses the shared renderer and preserves Electron until the retirement gate is satisfied."
+      "notes": "Tauri 2 desktop/mobile shell scaffold; reuses the shared renderer and preserves Electron until the retirement gate is satisfied. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/025-ledger-integrity-enforcement",
       "owner": "planning-agent",
       "contract": "work/completed/025-ledger-integrity-enforcement/AGENTS.md",
-      "last_reviewed": "2026-06-22",
-      "next_review": "2026-09-22",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-21",
       "alignment": "current",
-      "notes": "Completed ledger-integrity tooling; scoped contract retained under completed work."
+      "notes": "Completed ledger-integrity tooling; scoped contract retained under completed work. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/026-repopact-1-5-0-vendor-upgrade",
       "owner": "planning-agent",
       "contract": "work/completed/026-repopact-1-5-0-vendor-upgrade/AGENTS.md",
-      "last_reviewed": "2026-06-22",
-      "next_review": "2026-09-23",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-22",
       "alignment": "current",
-      "notes": "RepoPact 1.5.0 vendor upgrade and validator unification; scoped contract under active work."
+      "notes": "Historical RepoPact 1.5.0 vendor upgrade; completed scoped contract preserved. Current tooling consumption follows decisions 0015 and 0019. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/active/041-first-class-fax-communications-and-telnyx-fax-edge",
       "owner": "planning-agent",
       "contract": "work/active/041-first-class-fax-communications-and-telnyx-fax-edge/AGENTS.md",
-      "last_reviewed": "2026-09-10",
-      "next_review": "2026-12-09",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Active ForgeLink-native fax communications and Telnyx Programmable Fax edge arc; ForgeWire/Fabric are not fax dependencies; Phase 0 architecture preflight in progress."
+      "notes": "Active ForgeLink-native fax communications and Telnyx Programmable Fax edge arc; ForgeWire/Fabric are not fax dependencies; Phase 0 architecture preflight in progress. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
     },
     {
       "path": "work/completed/042-product-identity-and-communications-platform-narrative",
       "owner": "planning-agent",
       "contract": "work/completed/042-product-identity-and-communications-platform-narrative/AGENTS.md",
-      "last_reviewed": "2026-09-10",
-      "next_review": "2026-12-09",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Completed ForgeLink product-identity and communications-platform narrative alignment; established the canonical product definition (docs/product-definition.md) and reconciled README/public-narrative/MCP-persona/diagram drift; scoped contract retained under completed work."
+      "notes": "Completed ForgeLink product-identity and communications-platform narrative alignment; established the canonical product definition (docs/product-definition.md) and reconciled README/public-narrative/MCP-persona/diagram drift; scoped contract retained under completed work. WI043 contract/ledger alignment review only; historical product acceptance evidence is unchanged."
+    },
+    {
+      "path": "work/completed/043-repopact-4-0-0-migration",
+      "owner": "planning-agent",
+      "contract": "work/completed/043-repopact-4-0-0-migration/AGENTS.md",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
+      "alignment": "current",
+      "notes": "Completed WI043 migration; Linux source qualification only, no installed migration or product authority change."
     }
   ]
 }

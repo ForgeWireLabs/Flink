@@ -46,7 +46,7 @@ Run the focused tests named by the milestone being closed, then at minimum:
 npm test
 npm run scan:secrets
 cargo check --manifest-path Tauri/src-tauri/Cargo.toml
-python -m repopact_cli dashboard --root .
+repopact dashboard --root .
 python .local/validate_system.py
 git diff --check
 ```
