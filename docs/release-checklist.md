@@ -14,7 +14,10 @@ pending until one is provisioned.
       heading with today's date.
 
 ## 2. Verify
-- [ ] `cd Electron && npm ci`
+- [ ] Use Node 24.15+ (24.x) or Node 26+, and the exact npm version in
+      `Electron/package.json` (`packageManager`). From `Electron`, run `npm ci`
+      with the committed strict lifecycle-script policy. Do not bypass it or
+      auto-approve newly introduced scripts.
 - [ ] `npm run release:check` — automated preflight for the non-signing gates
       (VERSION/package.json sync, `[Unreleased]` notes present, `electron-updater`
       dependency, `builder.json` publish/asarUnpack/files config, referenced icon
@@ -23,7 +26,9 @@ pending until one is provisioned.
 - [ ] `npm test` (renderer + node suites + checks; the live-Twilio test stays
       skipped unless `FORGELINK_LIVE_TWILIO=1`).
 - [ ] `npm run scan:secrets` (repo is clean of committed secrets).
-- [ ] `npm run scan:deps` (production dependencies audit clean at high severity).
+- [ ] `npm run scan:deps` and `npm run scan:deps:production` (full graph and
+      production dependency audits, no high/critical results). Review any
+      recorded moderate installer-tool debt and retain the signing gate.
 
 ## 3. Build
 - [ ] `npm run build` produces `Electron/dist/ForgeLink_<version>_x64-setup.exe`
