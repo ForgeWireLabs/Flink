@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schemas/work-item.schema.json",
+  "id": "043",
+  "title": "Migrate ForgeLink to RepoPact 4.0.0",
+  "status": "completed",
+  "owner_scope": "tooling",
+  "affected_scopes": [
+    "work",
+    "tooling",
+    "governance",
+    "evidence",
+    "audit",
+    "docs"
+  ],
+  "depends_on": [
+    "034"
+  ],
+  "provenance": "concrete",
+  "preflight": {
+    "created_before_work_started": true,
+    "created_at": "2026-12-19T20:25:49Z",
+    "note": "Recorded before changing the package pin, wrapper, registry, or current migration guidance."
+  },
+  "acceptance_criteria": [
+    {
+      "id": "RP400-001",
+      "text": "Pin the published RepoPact 4.0.0 package with matching native engine and preserve exact dependency/runtime admission.",
+      "state": "satisfied",
+      "evidence": [
+        "20261219-wi043-repopact-4-0-0"
+      ]
+    },
+    {
+      "id": "RP400-002",
+      "text": "Preserve ForgeLink local checks, existing schemas and historical records, and update current operator commands and migration/rollback instructions.",
+      "state": "satisfied",
+      "evidence": [
+        "20261219-wi043-repopact-4-0-0"
+      ]
+    },
+    {
+      "id": "RP400-003",
+      "text": "Re-review expired audit scope contracts and ledger alignment, regenerate the canonical dashboard, and prove governance validation and the local wrapper pass with 4.0.0.",
+      "state": "satisfied",
+      "evidence": [
+        "20261219-wi043-repopact-4-0-0"
+      ]
+    },
+    {
+      "id": "RP400-004",
+      "text": "Pass the existing full pre-push gate and record reproducible evidence before closeout.",
+      "state": "satisfied",
+      "evidence": [
+        "20261219-wi043-repopact-4-0-0"
+      ]
+    }
+  ],
+  "created": "2026-12-19",
+  "updated": "2026-12-19"
+}

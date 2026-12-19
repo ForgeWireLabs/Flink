@@ -33,7 +33,9 @@
       "paths": [
         "scripts/**",
         ".github/**",
-        ".local/**"
+        ".local/**",
+        "requirements-repopact.txt",
+        ".gitignore"
       ],
       "owner": "testing-agent"
     },
@@ -42,7 +44,8 @@
       "paths": [
         "docs/**",
         "README.md",
-        "layout"
+        "layout",
+        "CHANGELOG.md"
       ],
       "owner": "docs-agent"
     },

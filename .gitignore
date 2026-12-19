@@ -26,3 +26,6 @@ Tauri/src-tauri/gen/
 *.jks
 *.keystore
 .env
+
+# RepoPact 4.0.0 runtime journal and receipts; preserve in complete backups.
+/work/.repopact-transactions/

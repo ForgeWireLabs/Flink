@@ -13,4 +13,6 @@
 # decision statuses (1.8.0); opt-in preflight marker (1.9.0); proposed work
 # lifecycle state (2.0.2+d1d5f81); canonical generated-dashboard validation
 # (3.0.2, RepoPact work item 037 migration).
-repopact==3.0.2
+# 4.0.0 requires Python >=3.11 and ships a matching protocol-v2 native engine.
+# Its published metadata provides the exact runtime dependency pins.
+repopact==4.0.0

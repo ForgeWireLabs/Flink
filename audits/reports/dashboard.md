@@ -2,7 +2,7 @@
 
 > Canonically generated from source records. Do not edit manually.
 > Validation fails when this file differs from `repopact dashboard` output.
-> RepoPact spec version: 3.0.2
+> RepoPact spec version: 4.0.0
 
 ## Health
 
@@ -10,12 +10,12 @@
 | --- | ---: |
 | Invariants | 6 |
 | Frozen-surface entries | 5 |
-| Scope contracts | 19 |
-| Audit registry entries | 19 |
+| Scope contracts | 20 |
+| Audit registry entries | 20 |
 | Audit findings | 0 |
-| Decision records | 18 |
+| Decision records | 19 |
 | Policy records | 0 |
-| Evidence runs | 122 |
+| Evidence runs | 123 |
 
 ## Work
 
@@ -25,7 +25,7 @@
 | active | 6 |
 | blocked | 0 |
 | deferred | 3 |
-| completed | 33 |
+| completed | 34 |
 
 ## Audit freshness
 

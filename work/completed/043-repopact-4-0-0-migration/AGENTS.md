@@ -1,0 +1,3 @@
+# WI043 RepoPact migration contract
+
+Own only the dependency pin, validation integration, current operator guidance, audit-registry contract review, generated dashboard, and migration evidence. Preserve existing governance and local validation checks. Do not hand-edit the dashboard, weaken expiry enforcement, or change product code. Keep historical records intact. Require the exact 4.0.0 package and matched engine, a clear mutation state, deterministic dashboard generation, the local validator, and the existing full pre-push gate before closeout. Do not claim installed checkout migration or product qualification absent evidence.

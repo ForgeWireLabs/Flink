@@ -50,6 +50,24 @@ def run_repopact(errors: list[str]) -> None:
     RepoPact is consumed as an immutable package pin (see requirements-repopact.txt
     and decision 0015), so this invokes the installed CLI rather than a vendored
     script. Run `pip install -r requirements-repopact.txt` if the import fails."""
+    expected = (ROOT / "scripts" / "REPOPACT_VERSION").read_text(encoding="utf-8").strip()
+    pins = re.findall(
+        r"^repopact==([^\s#]+)\s*$",
+        (ROOT / "requirements-repopact.txt").read_text(encoding="utf-8"),
+        re.MULTILINE,
+    )
+    if pins != [expected] or not expected:
+        errors.append("RepoPact pin drift: requirements and REPOPACT_VERSION must agree")
+        return
+    installed = repopact_version()
+    if installed != expected:
+        errors.append(
+            f"RepoPact version mismatch: expected {expected}, installed {installed}; "
+            "install requirements-repopact.txt in an isolated environment"
+        )
+        return
+    # The packaged Python CLI admits the matching native engine and exact runtime
+    # dependency identities. Do not fall back to an older or ambient validator.
     result = subprocess.run(
         [sys.executable, "-m", "repopact.cli", "validate", "--root", str(ROOT)],
         capture_output=True,

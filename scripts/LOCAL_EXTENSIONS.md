@@ -2,7 +2,7 @@
 
 > **Current model (decision [0015](../decisions/0015-consume-repopact-from-pypi.md)):**
 > ForgeLink **no longer vendors** the RepoPact validator. It is consumed from PyPI
-> (`3.0.2`, pinned in [`requirements-repopact.txt`](../requirements-repopact.txt))
+> (`4.0.0`, pinned in [`requirements-repopact.txt`](../requirements-repopact.txt))
 > and invoked through `.local/validate_system.py`. **There are zero carried code
 > patches** — every former local extension has graduated upstream (see the table
 > below). Two things still live in-repo by design:
@@ -13,14 +13,14 @@
 >   upstream validator (LIE-003 schema-ladder; markdown link / `last_verified`).
 >
 > The "carried patches" section below is retained as history; it is **empty going
-> forward**. There is nothing to re-apply on upgrade — bump the pin instead.
+> forward**. There is nothing to re-apply on upgrade. For the 4.0.0 protocol transition, follow [the upgrade procedure](../docs/repopact-upgrade.md), not only a pin bump.
 
 ForgeLink originally **vendored** RepoPact under `scripts/` and `schemas/` (decision
 [0002](../decisions/0002-vendored-repopact-1-4-0-and-local-extensions.md)), carrying
 local patches inside the vendored files. That model ended with decision 0015; the
 notes below document what was carried and where it went.
 
-Pinned RepoPact version: [`REPOPACT_VERSION`](REPOPACT_VERSION) / `requirements-repopact.txt` (currently 3.0.2).
+Pinned RepoPact version: [`REPOPACT_VERSION`](REPOPACT_VERSION) / `requirements-repopact.txt` (currently 4.0.0).
 
 ## Carried local patches
 
@@ -57,11 +57,11 @@ Recorded so they are not mistaken for missing local patches during a re-vendor:
 The remaining ForgeLink-local LIE-003 schema-ladder invariant (in `.local/`) is the
 last upstream candidate worth contributing.
 
-## Upstream backlog (to send to ForgeWireLabs/repopact)
+## Upstream backlog (to send to ForgeWireLabs/repopact-core)
 
 Forwarding these upstream is the durable fix: once RepoPact carries them, no
 adopter needs a local patch and no re-vendor can clobber them. Open issues/PRs at
-[ForgeWireLabs/repopact](https://github.com/ForgeWireLabs/repopact) for:
+[ForgeWireLabs/repopact-core](https://github.com/ForgeWireLabs/repopact-core) for:
 
 1. ~~**`deferred` decision status**~~ — **done.** Shipped upstream in RepoPact 1.8.0
    together with `rejected` (RepoPact decision 0017). The local carry is interim;
