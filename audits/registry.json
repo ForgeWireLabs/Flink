@@ -182,13 +182,13 @@
       "notes": "Completed WI043 migration; Linux source qualification only, no installed migration or product authority change."
     },
     {
-      "path": "work/active/044-dependency-modernization-security-remediation",
+      "path": "work/completed/044-dependency-modernization-security-remediation",
       "owner": "planning-agent",
-      "contract": "work/active/044-dependency-modernization-security-remediation/AGENTS.md",
+      "contract": "work/completed/044-dependency-modernization-security-remediation/AGENTS.md",
       "last_reviewed": "2026-12-19",
       "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Bounded security and dependency maintenance while WI032 owns retirement; native packaging remains gated."
+      "notes": "Bounded dependency remediation completed; exact Windows unsigned package and isolated launch qualified. WI032 retirement and signing gates remain in force."
     },
     {
       "path": "work/completed/045-voicescape-authorization-receipt-mapping",

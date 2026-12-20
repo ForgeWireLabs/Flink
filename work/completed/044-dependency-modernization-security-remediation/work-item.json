@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/work-item.schema.json",
   "id": "044",
   "title": "Dependency Modernization and Security Remediation",
-  "status": "active",
+  "status": "completed",
   "owner_scope": "desktop",
   "affected_scopes": [
     "work",
@@ -62,8 +62,10 @@
     {
       "id": "DMS-005",
       "text": "Requalify unsigned packaged Windows behavior, including installer contents and launch, before promoting the candidate; retain Tauri retirement gate and record rollback.",
-      "state": "pending",
-      "evidence": []
+      "state": "satisfied",
+      "evidence": [
+        "20261219-wi044-windows-native-qualification"
+      ]
     }
   ],
   "created": "2026-12-19",
