@@ -15,17 +15,17 @@
 | Audit findings | 0 |
 | Decision records | 19 |
 | Policy records | 0 |
-| Evidence runs | 124 |
+| Evidence runs | 125 |
 
 ## Work
 
 | Status | Count |
 | --- | ---: |
-| proposed | 2 |
+| proposed | 1 |
 | active | 7 |
 | blocked | 0 |
 | deferred | 3 |
-| completed | 34 |
+| completed | 35 |
 
 ## Audit freshness
 

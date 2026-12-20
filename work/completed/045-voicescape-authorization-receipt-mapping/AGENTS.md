@@ -2,13 +2,13 @@
 
 Read the root `AGENTS.md` first; this file only narrows it.
 
-- This item owns only the mapping table and vector definitions under
-  `work/proposed/045-voicescape-authorization-receipt-mapping/` (and, if
-  accepted, its move to `work/active/` plus docs the mapping produces).
+- This completed item preserves the source mapping and vector definitions under
+  `work/completed/045-voicescape-authorization-receipt-mapping/`. Further implementation or tests running platform-native effects require a separately accepted work item.
 - It does not own ForgeLink/Flink implementation, Voicescape code, or any
   demo. Implementation needs its own accepted item.
-- Proposed status carries no implementation authority. Do not start mapping
-  work until the operator accepts the item.
+- Operator Jeremy Shows accepted this item on 2026-12-19. Authority is limited
+  to peer mapping and synthetic vector definition; no product implementation,
+  live transactions, or joint demonstration is authorized.
 - Public/synthetic data only: no credentials, keys, wallet details, private
   messages, or internal Voicescape details in files, fixtures, or evidence.
 - Expectations are pinned before any vector runs. A disagreement between
