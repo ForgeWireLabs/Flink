@@ -10,8 +10,8 @@
 | --- | ---: |
 | Invariants | 6 |
 | Frozen-surface entries | 5 |
-| Scope contracts | 21 |
-| Audit registry entries | 21 |
+| Scope contracts | 22 |
+| Audit registry entries | 22 |
 | Audit findings | 0 |
 | Decision records | 19 |
 | Policy records | 0 |
@@ -21,7 +21,7 @@
 
 | Status | Count |
 | --- | ---: |
-| proposed | 1 |
+| proposed | 2 |
 | active | 7 |
 | blocked | 0 |
 | deferred | 3 |

@@ -1,0 +1,19 @@
+# Work Item 045 — Agent Contract
+
+Read the root `AGENTS.md` first; this file only narrows it.
+
+- This item owns only the mapping table and vector definitions under
+  `work/proposed/045-voicescape-authorization-receipt-mapping/` (and, if
+  accepted, its move to `work/active/` plus docs the mapping produces).
+- It does not own ForgeLink/Flink implementation, Voicescape code, or any
+  demo. Implementation needs its own accepted item.
+- Proposed status carries no implementation authority. Do not start mapping
+  work until the operator accepts the item.
+- Public/synthetic data only: no credentials, keys, wallet details, private
+  messages, or internal Voicescape details in files, fixtures, or evidence.
+- Expectations are pinned before any vector runs. A disagreement between
+  sides is recorded as a finding, never edited away to force a pass.
+- Settled / delivered / accepted / unknown stay separate rows; unknown
+  prints unknown. January-branch evidence is labelled as such.
+- Required check after any ledger change: `python .local/validate_system.py`
+  (RepoPact 4.0.0, Python 3.11+; never mix writer versions).

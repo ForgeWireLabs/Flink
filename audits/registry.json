@@ -189,6 +189,15 @@
       "next_review": "2027-03-19",
       "alignment": "current",
       "notes": "Bounded security and dependency maintenance while WI032 owns retirement; native packaging remains gated."
+    },
+    {
+      "path": "work/proposed/045-voicescape-authorization-receipt-mapping",
+      "owner": "planning-agent",
+      "contract": "work/proposed/045-voicescape-authorization-receipt-mapping/AGENTS.md",
+      "last_reviewed": "2026-12-19",
+      "next_review": "2027-03-19",
+      "alignment": "current",
+      "notes": "Proposed peer authorization and receipt mapping; implementation authority remains withheld pending operator acceptance."
     }
   ]
 }
