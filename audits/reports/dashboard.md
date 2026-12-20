@@ -10,19 +10,19 @@
 | --- | ---: |
 | Invariants | 6 |
 | Frozen-surface entries | 5 |
-| Scope contracts | 20 |
-| Audit registry entries | 20 |
+| Scope contracts | 22 |
+| Audit registry entries | 22 |
 | Audit findings | 0 |
 | Decision records | 19 |
 | Policy records | 0 |
-| Evidence runs | 123 |
+| Evidence runs | 124 |
 
 ## Work
 
 | Status | Count |
 | --- | ---: |
-| proposed | 1 |
-| active | 6 |
+| proposed | 2 |
+| active | 7 |
 | blocked | 0 |
 | deferred | 3 |
 | completed | 34 |
@@ -39,3 +39,4 @@ All audit scopes are within their review cadence.
 - 037: Telnyx Production Hardening and Expansion (active)
 - 039: Shared Node Identity and Transport Contract (active)
 - 041: First-Class Fax Communications and Telnyx Fax Edge (active)
+- 044: Dependency Modernization and Security Remediation (active)

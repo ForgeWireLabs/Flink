@@ -1274,7 +1274,7 @@ test("FAX-007: a backup preserves an inbound managed document and restore detect
   const localUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   try {
     const localFaxId = database.ensureInboundFax({ provider: "telnyx", providerFaxId: "provider-fax-backup-1", fromNumber: "+15557654321", toNumber: "+15550001111" })!;
-    const { ManagedDocumentStore } = await import("./managed-document-store");
+    const { ManagedDocumentStore } = await import("./managed-document-store.js");
     const store = new ManagedDocumentStore(directory);
     const staged = await store.beginStaging();
     await (await import("node:fs/promises")).writeFile(staged.stagingPath, "%PDF-1.4\nbackup test content");
