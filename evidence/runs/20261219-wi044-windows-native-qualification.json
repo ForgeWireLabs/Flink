@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schemas/evidence-run.schema.json",
+  "id": "20261219-wi044-windows-native-qualification",
+  "timestamp": "2026-12-20T04:40:34Z",
+  "work_item": "044",
+  "result": "passed",
+  "provenance": "concrete",
+  "criteria": [
+    "DMS-005"
+  ],
+  "summary": "Operator-reported Windows native NSIS build, exact candidate and installer identity, eight packaging/policy checks and packaged executable launch with isolated SQLite, loopback HTTP 401 and graceful shutdown passed. Earlier incomplete smoke attempts are not counted.",
+  "commands": [
+    {
+      "command": "git checkout --detach bcd16728cdfeca513c3f654d980623ed16a62acd; git rev-parse HEAD; git rev-parse HEAD^{tree}; git status --porcelain",
+      "exit_code": 0,
+      "summary": "Verified exact source commit and tree; clean checkout."
+    },
+    {
+      "command": "npm ci --no-audit --no-fund; npm run scan:deps; npm run scan:deps:production; npm run release:check; npm run scan:secrets; git hook run pre-commit; git hook run pre-push",
+      "exit_code": 0,
+      "summary": "Native Windows transcript confirms npm 12.2.3, production audit zero, full audit zero critical/high and 11 moderate, release preflight, secret scan and RepoPact validation passed; 232 renderer + 463 Node tests passed, one opt-in skip."
+    },
+    {
+      "command": "npm run build -- --win --x64 --publish never; node --test packaging.test.js dependency-policy.test.js; Get-FileHash dist/ForgeLink_2.0.3_x64-setup.exe -Algorithm SHA256",
+      "exit_code": 0,
+      "summary": "Native NSIS installer and block map created, eight packaging/policy tests passed; installer SHA-256 e5404a9732da217ed74ad9251f646092604365e27bddb5f54efd2771beee0d45."
+    },
+    {
+      "command": "PowerShell isolated packaged launch: verify Git and installer identities; Start-Process Electron/dist/win-unpacked/ForgeLink.exe with fresh user-data-dir and FORGELINK_DATA_DIR, FORGELINK_DISABLE_UPDATES=1; verify window, SQLite, child-owned loopback listener and unauthenticated GET /health; CloseMainWindow(); WaitForExit(15000)",
+      "exit_code": 0,
+      "summary": "Operator output confirms packaged window, isolated SQLite, HTTP 401 on loopback 5055, backend exit code 0 and graceful shutdown; final PASS marker."
+    },
+    {
+      "command": "git diff --name-status bcd16728cdfeca513c3f654d980623ed16a62acd 6befbde6216c02240a716ed653b54921a337907f -- Electron",
+      "exit_code": 0,
+      "summary": "Coordinator checked the exact canonical base; Electron subtree unchanged since native-tested candidate."
+    }
+  ],
+  "artifacts": [
+    "evidence/artifacts/20261219-wi044-windows-native-qualification.md"
+  ],
+  "environment": {
+    "platform": "Operator Windows NT 10.0.26300, x64; PowerShell 7.6.11",
+    "npm": "12.2.3",
+    "electron": "45.8.2",
+    "electron_builder": "26.18.0",
+    "repopact": "4.0.0",
+    "candidate_commit": "bcd16728cdfeca513c3f654d980623ed16a62acd",
+    "candidate_tree": "c2f415c0e0761857df9fc51f0cfb0bf77f7c1f53",
+    "installer_sha256": "e5404a9732da217ed74ad9251f646092604365e27bddb5f54efd2771beee0d45",
+    "build_log": "D:\\Engineering\\Logs\\Flink-WI044-20261219-152552.log",
+    "smoke_log": "D:\\Engineering\\Logs\\Flink-WI044-Final-20261219-223813.log",
+    "evidence_provenance": "Operator-supplied terminal output reviewed by coordinator; native Windows execution not independently repeated in Linux.",
+    "limitations": "Unsigned package only; no installer execution, installation, signing, publication, live-provider use or updater test. Manual onboarding persistence not verified. PR #7 merge preceded final native gate. Five upstream deprecation notices and 11 moderate build-tool findings remain. WI032 and certificate gates unchanged."
+  }
+}

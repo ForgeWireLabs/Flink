@@ -13,6 +13,8 @@ versions tracked in `VERSION` and `Electron/package.json`.
   Security-patched archive and version-comparison dependencies have focused
   compatibility checks. Legacy installer-only warnings are tracked explicitly;
   the Tauri retirement and signed-distribution gates remain unchanged.
+  The unsigned Windows NSIS package and isolated native launch have been
+  qualified; this does not authorize installation, signing, or publication.
 
 ### Maintenance
 - RepoPact governance tooling is pinned to 4.0.0 (WI043). The matching native
