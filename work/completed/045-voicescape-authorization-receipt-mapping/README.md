@@ -1,13 +1,13 @@
 ---
 audience: maintainers and implementation agents
-status: active
+status: completed
 last_verified: 2026-12-19
 source_of_truth: README.md; work-item.json
 ---
 
 # Work Item 045 — Voicescape Authorization-Object / Execution-Receipt Mapping
 
-**Status:** Active — operator Jeremy Shows accepted the peer mapping and synthetic vector definition on 2026-12-19. Product implementation and a joint demo require separate acceptance.
+**Status:** Completed — operator Jeremy Shows accepted the bounded peer mapping and synthetic vector definition on 2026-12-19. Source comparison and vector specification are complete; no native conformance run or interoperability claim. Product implementation and a joint demo require separate acceptance.
 
 ## Intent
 
@@ -49,10 +49,10 @@ that alignment is real or only similar vocabulary.
 
 ## Scope
 
-- [ ] VSM-001 Mapping table with four open questions recorded as open.
-- [ ] VSM-002 Six test vectors, expectations declared up front.
-- [ ] VSM-003 Gaps labelled as gaps, including payment rows.
-- [ ] VSM-004 Honest evidence labels; no interoperability claim pre-run.
+- [x] VSM-001 Mapping table with four open questions recorded as open.
+- [x] VSM-002 Six test vectors, expectations declared up front.
+- [x] VSM-003 Gaps labelled as gaps, including payment rows.
+- [x] VSM-004 Honest evidence labels; no interoperability claim pre-run.
 
 ## Non-goals
 
@@ -88,4 +88,4 @@ Neither native platform's vectors have been executed under WI045.
 
 | Evidence id | Criterion | What | Where |
 | --- | --- | --- | --- |
-| — | — | No mapping evidence yet; item is active. | — |
+| 20261219-wi045-source-mapping-vectors | VSM-001..004 | Pinned source review of both projects; six synthetic vectors with predeclared expectations; four questions remain open; static artifact checks and SHA-256 digests passed. No native vector execution or live proof. | [Evidence](../../../evidence/runs/20261219-wi045-source-mapping-vectors.json) |

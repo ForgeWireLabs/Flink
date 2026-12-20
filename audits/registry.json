@@ -191,13 +191,13 @@
       "notes": "Bounded security and dependency maintenance while WI032 owns retirement; native packaging remains gated."
     },
     {
-      "path": "work/active/045-voicescape-authorization-receipt-mapping",
+      "path": "work/completed/045-voicescape-authorization-receipt-mapping",
       "owner": "planning-agent",
-      "contract": "work/active/045-voicescape-authorization-receipt-mapping/AGENTS.md",
+      "contract": "work/completed/045-voicescape-authorization-receipt-mapping/AGENTS.md",
       "last_reviewed": "2026-12-19",
       "next_review": "2027-03-19",
       "alignment": "current",
-      "notes": "Active peer authorization and receipt mapping accepted by operator Jeremy Shows on 2026-12-19; scope is documentation and synthetic vector definition only."
+      "notes": "Completed WI045 source-level peer authorization and receipt mapping and pinned synthetic vectors; no native vector execution, payment implementation, interoperability, or joint demonstration claim."
     }
   ]
 }

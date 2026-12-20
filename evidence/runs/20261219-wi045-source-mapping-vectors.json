@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/evidence-run.schema.json",
+  "id": "20261219-wi045-source-mapping-vectors",
+  "timestamp": "2026-12-20T04:27:39.788Z",
+  "work_item": "045",
+  "result": "passed",
+  "commands": [
+    {
+      "command": "python - <<'PY'\nimport json, hashlib\nfrom pathlib import Path\nm=Path('wi045-mapping.md').read_text(encoding='utf-8')\nf=json.loads(Path('wi045-vectors.json').read_text(encoding='utf-8'))\ndef digest(v): return 'sha256:'+hashlib.sha256(json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()\nassert [c['id'] for c in f['cases']]==[f'VSM-V{i:02d}' for i in range(1,7)]\nassert all(set(['authorization','execution','settlement','delivery','acceptance','nonce_transition']) <= set(c['expected']) for c in f['cases'])\nassert all(c['flink_prediction'] and c['voicescape_prediction'] for c in f['cases'])\nassert digest(f['baseline']['payload'])==f['baseline']['payload_hash']\nassert digest(f['cases'][3]['input']['submitted_payload'])==f['cases'][3]['input']['submitted_payload_hash']\nassert digest(f['cases'][4]['input']['observed_execution'])==f['cases'][4]['input']['observed_payload_hash']\nassert len({f['baseline']['payload_hash'],f['cases'][3]['input']['submitted_payload_hash'],f['cases'][4]['input']['observed_payload_hash']})==3\nassert f['cases'][1]['input']['now']==f['baseline']['expires_at']\nassert f['cases'][2]['diagnostic_same_key_retry']['attempt_idempotency_key']==f['baseline']['idempotency_key']\nassert f['cases'][3]['diagnostic_stale_state']['current_state_version']!=f['baseline']['state_version']\nassert all(f['cases'][5]['expected'][k]=='unknown' for k in ['execution','settlement','delivery','acceptance'])\nassert m.count('**Open.**')==4\nassert 'no native vector run was performed on either platform' in m\nassert f['source_revisions']['flink'] in m and f['source_revisions']['voicescape_january'] in m\nassert '[vectors.json](vectors.json)' in m\nprint('WI045 static artifact checks passed: six vector IDs, independent evidence dimensions, predictions, three distinct canonical payload hashes, expiry boundary, retry and stale-state diagnostics, unknown outcome, four open questions, pinned source revisions and non-execution label.')\nfor n in ['wi045-mapping.md','wi045-vectors.json']: print(n,hashlib.sha256(Path(n).read_bytes()).hexdigest())\nPY",
+      "exit_code": 0,
+      "summary": "Executed in isolated Linux review scratch on exact generated artifact contents; validated six primary vector IDs, independent evidence fields, native predictions, three deterministic canonical payload hashes, expiry boundary, same-key retry/stale-state diagnostics, unknown outcome, four open questions, pinned source revisions and non-execution labeling. No platform-native vector run."
+    }
+  ],
+  "artifacts": [
+    "work/completed/045-voicescape-authorization-receipt-mapping/mapping.md",
+    "work/completed/045-voicescape-authorization-receipt-mapping/vectors.json"
+  ],
+  "environment": {
+    "repository": "ForgeWireLabs/Flink",
+    "activation_commit": "897fe9fc4add90e4386c3c393caee0b47ced931a",
+    "mapping_commit": "3d3f5143c9580e030d10dacb324d2f9922284fb7",
+    "flink_source_revision": "6f96690e7a34e2d86bea4075e435f41e59bddbfc",
+    "voicescape_public_source_branch": "danny/january-integration-dec14",
+    "voicescape_public_source_revision": "536c50cf2c22756a4be08c298cb6d105c69b7817",
+    "platform": "Linux isolated review scratch; Python 3.12.16; GitHub source retrieval",
+    "qualification": "Static source mapping and synthetic fixture specification only. Public Voicescape January source was reviewed; live writes, actual settle/delivery/acceptance and deployment figures were not verified. Existing WI016 runs are historical, not rerun. Native vector tests unrun on both platforms; no cross-system conformance or integration claim. Repository governance gate is separately required on the final candidate before merge.",
+    "artifact_sha256": {
+      "mapping.md": "4c6efa3c10a44f1ea94eddbffb1421feb49efdce9640eb08cd1e26e34d9af16c",
+      "vectors.json": "b5005847491a6903a4281766dbbb5e35d12464366ac72735553cb7da628e32c1"
+    },
+    "remote_artifact_readback": "Both mapping and vector files were byte-for-byte compared to generated content at mapping_commit.",
+    "self_audit": "PASS for source mapping and fixture-definition scope; no known in-scope blocker. Two platform-native execution/attestation gaps remain explicitly unverified, and four design questions remain open."
+  }
+}

@@ -2,8 +2,8 @@
 
 Read the root `AGENTS.md` first; this file only narrows it.
 
-- This active item owns only the mapping table and vector definitions under
-  `work/active/045-voicescape-authorization-receipt-mapping/` plus documentation the mapping produces.
+- This completed item preserves the source mapping and vector definitions under
+  `work/completed/045-voicescape-authorization-receipt-mapping/`. Further implementation or tests running platform-native effects require a separately accepted work item.
 - It does not own ForgeLink/Flink implementation, Voicescape code, or any
   demo. Implementation needs its own accepted item.
 - Operator Jeremy Shows accepted this item on 2026-12-19. Authority is limited

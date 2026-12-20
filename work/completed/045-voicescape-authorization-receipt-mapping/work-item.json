@@ -2,27 +2,35 @@
   "$schema": "../../../schemas/work-item.schema.json",
   "acceptance_criteria": [
     {
-      "evidence": [],
+      "evidence": [
+        "20261219-wi045-source-mapping-vectors"
+      ],
       "id": "VSM-001",
-      "state": "pending",
+      "state": "satisfied",
       "text": "A field-by-field mapping table exists comparing ForgeLink/Flink authority and approval records against the Voicescape authorization-object / execution-receipt split, with the four open questions recorded as open: same split or one record with two phases; state_version pinned at approval or evaluated against current state; replay vs idempotency as separate keys or one mechanism; where the conformance attestation signature lives."
     },
     {
-      "evidence": [],
+      "evidence": [
+        "20261219-wi045-source-mapping-vectors"
+      ],
       "id": "VSM-002",
-      "state": "pending",
+      "state": "satisfied",
       "text": "Test vectors are defined with expected outcomes declared before either side runs them: valid execution; expired approval; replayed nonce; mutated scope; authorization passes but execution mismatches; unknown outcome printing unknown, not failure and not success."
     },
     {
-      "evidence": [],
+      "evidence": [
+        "20261219-wi045-source-mapping-vectors"
+      ],
       "id": "VSM-003",
-      "state": "pending",
+      "state": "satisfied",
       "text": "Gaps are labelled as gaps: anywhere one model has a row the other does not (including payment rows such as payee, amount cap, and settlement reference, which are a proposed mapping, not a native RepoPact/Flink claim), the mapping prints a difference, not a forced match."
     },
     {
-      "evidence": [],
+      "evidence": [
+        "20261219-wi045-source-mapping-vectors"
+      ],
       "id": "VSM-004",
-      "state": "pending",
+      "state": "satisfied",
       "text": "Evidence labels stay honest: settled, delivered, accepted, and unknown are separate rows and none upgrades another; Voicescape-side evidence is January-branch evidence while live writes are paused, not live-door proof; no interoperability claim is made until vectors actually run on both sides."
     }
   ],
@@ -45,7 +53,7 @@
     "note": "Proposed peer-mapping item created before any mapping, implementation, or test execution begins. Proposed status carries no implementation authority until the operator accepts it."
   },
   "provenance": "concrete",
-  "status": "active",
+  "status": "completed",
   "title": "Voicescape Authorization-Object / Execution-Receipt Mapping",
   "updated": "2026-12-19"
 }
