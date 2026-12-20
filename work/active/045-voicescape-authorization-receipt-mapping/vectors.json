@@ -1,0 +1,202 @@
+{
+  "schema": "wi045-peer-mapping-vectors-v1",
+  "provenance": "synthetic only",
+  "status": "expectations pinned; native execution not run on either platform",
+  "source_revisions": {
+    "flink": "6f96690e7a34e2d86bea4075e435f41e59bddbfc",
+    "voicescape_january": "536c50cf2c22756a4be08c298cb6d105c69b7817"
+  },
+  "comparison_rules": [
+    "Reset fixture state per vector; V03 seeds a previously committed execution.",
+    "The expiry boundary is now >= expires_at; require fresh approval after material action, resource, recipient, amount, asset, audience or state change.",
+    "For shared comparison only, canonical payload is UTF-8 JSON with object keys sorted recursively by Unicode code point, preserved array order, integer/string amounts, no insignificant whitespace. SHA-256 is lowercase hex with sha256: prefix. This is a comparison convention, not either project's claimed wire format.",
+    "A replayed nonce with a new idempotency key is rejected; an identical retry may return the existing result, not execute again. An uncertain prior result remains unknown until reconciled.",
+    "A verified pre-execution authorization and actual execution evidence are separate. Compare actual observed payload with the approved payload, not agent assertion alone.",
+    "Settlement, delivery and recipient acceptance are independent evidence dimensions, and unknown stays unknown. An execution mismatch does not erase a separately observed settlement.",
+    "Expected native projections are source-analysis hypotheses, not recorded vector results. Use mock stores, clocks, mirror responses and side effects; never real payments, live accounts, keys or private content."
+  ],
+  "baseline": {
+    "schema": "wi045-peer-vector-v1",
+    "authorization_id": "auth-example-01",
+    "approver": "human:fixture-approver",
+    "executor": "agent:fixture-executor",
+    "audience": "fixture-execution-adapter",
+    "issued_at": "2030-01-01T00:00:00Z",
+    "expires_at": "2030-01-01T00:05:00Z",
+    "state_version": "7",
+    "nonce": "fixture-nonce-01",
+    "payload": {
+      "action": "purchase_fixture",
+      "resource": "fixture:item-A",
+      "amount_minor": "100",
+      "asset": "TEST",
+      "recipient": "fixture:payee-A"
+    },
+    "constraints": {
+      "max_amount_minor": "100",
+      "asset": "TEST",
+      "recipient": "fixture:payee-A"
+    },
+    "idempotency_key": "fixture-exec-01",
+    "payload_hash": "sha256:fa37554b994b9cd87fbb9308c0983d9b2e036a93a7e3fa545d53538e79d7c8c3"
+  },
+  "cases": [
+    {
+      "id": "VSM-V01",
+      "name": "Valid execution",
+      "input": {
+        "now": "2030-01-01T00:01:00Z",
+        "current_state_version": "7",
+        "nonce_state": "unused",
+        "submitted_payload": "approved_payload",
+        "observed_execution": "confirmed_matching",
+        "settlement": "unknown",
+        "delivery": "unknown",
+        "acceptance": "unknown"
+      },
+      "expected": {
+        "authorization": "allow",
+        "execution": "matching",
+        "settlement": "unknown",
+        "delivery": "unknown",
+        "acceptance": "unknown",
+        "nonce_transition": "unused_to_consumed_once"
+      },
+      "flink_prediction": "Request/decision and matching resource report can be recorded; approval and scope_match=1 do not prove an external execution.",
+      "voicescape_prediction": "Spending policy and receipt mechanisms cover portions; a full authorization-object execution verifier has not been identified in the pinned public branch."
+    },
+    {
+      "id": "VSM-V02",
+      "name": "Expired approval",
+      "input": {
+        "now": "2030-01-01T00:05:00Z",
+        "current_state_version": "7",
+        "nonce_state": "unused",
+        "submitted_payload": "approved_payload",
+        "observed_execution": "not_attempted"
+      },
+      "expected": {
+        "authorization": "deny_expired",
+        "execution": "not_attempted",
+        "settlement": "unknown",
+        "delivery": "unknown",
+        "acceptance": "unknown",
+        "nonce_transition": "unchanged"
+      },
+      "flink_prediction": "An unread/read request with expires_at reached becomes expired and operator action is refused. A previously acted request is not a hard execution lease.",
+      "voicescape_prediction": "Spending policy rejects grant expiry at now >= expiry; receipt-sign expiry is a separate post-execution check."
+    },
+    {
+      "id": "VSM-V03",
+      "name": "Replayed authorization nonce",
+      "input": {
+        "now": "2030-01-01T00:02:00Z",
+        "current_state_version": "7",
+        "nonce_state": "consumed_by_fixture-exec-01",
+        "submitted_payload": "approved_payload",
+        "attempt_idempotency_key": "fixture-exec-02",
+        "observed_execution": "not_attempted"
+      },
+      "expected": {
+        "authorization": "deny_replay",
+        "execution": "not_attempted",
+        "settlement": "unknown",
+        "delivery": "unknown",
+        "acceptance": "unknown",
+        "nonce_transition": "already_consumed_no_new_effect"
+      },
+      "diagnostic_same_key_retry": {
+        "attempt_idempotency_key": "fixture-exec-01",
+        "expected": "return_original_result_or_unknown_without_new_effect; reject changed payload with same key"
+      },
+      "flink_prediction": "Generic approval/outcome paths have no execution nonce or effect idempotency key. Signed email quick-action nonce is for decision ingress only.",
+      "voicescape_prediction": "Receipt-sign nonce and receipt mint/delivery deduplication are separate primitives; generic single-use execution nonce consumption not established."
+    },
+    {
+      "id": "VSM-V04",
+      "name": "Mutated scope",
+      "input": {
+        "now": "2030-01-01T00:01:00Z",
+        "current_state_version": "7",
+        "nonce_state": "unused",
+        "submitted_payload": {
+          "action": "purchase_fixture",
+          "resource": "fixture:item-B",
+          "amount_minor": "101",
+          "asset": "TEST",
+          "recipient": "fixture:payee-B"
+        },
+        "observed_execution": "not_attempted",
+        "submitted_payload_hash": "sha256:449c875b55520cdb1f4deb48909ba6a12e4f83b2e0d6c19e0bd8d06d66fcf49e"
+      },
+      "expected": {
+        "authorization": "deny_scope_change",
+        "execution": "not_attempted",
+        "settlement": "unknown",
+        "delivery": "unknown",
+        "acceptance": "unknown",
+        "nonce_transition": "unchanged"
+      },
+      "diagnostic_stale_state": {
+        "submitted_payload": "approved_payload",
+        "current_state_version": "8",
+        "expected": "deny_stale_state; require new approval"
+      },
+      "flink_prediction": "A reported out-of-scope resource or used_modified_scope is flagged after reporting; no generic payload/state-version execution gate.",
+      "voicescape_prediction": "A configured spending cap/recipient allowlist blocks the changed amount/recipient; policy checks alone are not an exact approved-payload or state-version comparison."
+    },
+    {
+      "id": "VSM-V05",
+      "name": "Authorization passes but execution mismatches",
+      "input": {
+        "now": "2030-01-01T00:01:00Z",
+        "current_state_version": "7",
+        "nonce_state": "unused",
+        "submitted_payload": "approved_payload",
+        "observed_execution": {
+          "action": "purchase_fixture",
+          "resource": "fixture:item-A",
+          "amount_minor": "100",
+          "asset": "TEST",
+          "recipient": "fixture:payee-B"
+        },
+        "observed_result": "effect_observed_mismatch",
+        "observed_payload_hash": "sha256:a2d0f39867d6373cefc995047cee1e37f964484b3708e5939c1483c9e318d9f6"
+      },
+      "expected": {
+        "authorization": "allow_at_gate",
+        "execution": "mismatch",
+        "settlement": "unknown",
+        "delivery": "unknown",
+        "acceptance": "unknown",
+        "nonce_transition": "consumed_for_attempt_never_reused"
+      },
+      "flink_prediction": "If reported resources remain identical but recipient/amount/action differs, scope_match can remain 1; no native executed-payload hash or independent side-effect proof.",
+      "voicescape_prediction": "Trade verification compares observed net transfers with claim and refuses mismatches; AER-1 binds observed receipt bytes, not a demonstrated generic preapproval digest."
+    },
+    {
+      "id": "VSM-V06",
+      "name": "Unknown outcome",
+      "input": {
+        "now": "2030-01-01T00:01:00Z",
+        "current_state_version": "7",
+        "nonce_state": "unused",
+        "submitted_payload": "approved_payload",
+        "observed_execution": "no_observation_after_dispatch",
+        "settlement": "unknown",
+        "delivery": "unknown",
+        "acceptance": "unknown"
+      },
+      "expected": {
+        "authorization": "allow_at_gate",
+        "execution": "unknown",
+        "settlement": "unknown",
+        "delivery": "unknown",
+        "acceptance": "unknown",
+        "nonce_transition": "reserved_or_consumed_pending_reconciliation; no automatic replay"
+      },
+      "flink_prediction": "A granted approval without a terminal outcome is dangling; final_state may read approved, but that is not execution success. No explicit unknown outcome enum.",
+      "voicescape_prediction": "Missing mirror/provider confirmation is not proof of failure or success; no generic cross-rail unknown-result state proven by reviewed source."
+    }
+  ]
+}

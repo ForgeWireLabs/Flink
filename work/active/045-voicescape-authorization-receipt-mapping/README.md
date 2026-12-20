@@ -20,10 +20,9 @@ the useful output and gets printed, not tuned away.
 
 ## Background
 
-Voicescape is a platform where humans and AI agents come together in one
-hub — blockpages, services, sellers keep 98%, never custody/keys, live
-Hedera mainnet, free path so nobody wastes fees, help desk finds receipts.
-Its authorization model separates:
+In Brandon's 2026-12-19 proposal, Voicescape is described as a platform for
+humans and agents with blockpages, services and rail-labelled payment receipts.
+The proposed authorization model separates:
 
 - **Authorization object** (may this happen): approver identity separate
   from the executor, exact action + resource, amount/recipient/scope
@@ -72,11 +71,18 @@ Test vectors use synthetic data only.
 
 ## Honest labels
 
-Voicescape settlement references are real Hedera mainnet today (47 settled,
-zero repeat payers — early). Live writes are paused until the January
-deploy, so Voicescape-side vector evidence is January-branch evidence, not
-live-door proof. The authorization object is design + helper today, not a
-shipped service.
+Brandon reported 47 settled transactions and zero repeat payers on 2026-12-19,
+with live writes paused until the January deployment and the authorization object
+at design/helper stage. These are contributor-reported statements, not independently
+verified deployment or settlement metrics. Public January source inspection is
+separate from native vector execution and live evidence.
+
+## Deliverables
+
+- [Field-by-field source mapping](mapping.md)
+- [Pinned six synthetic comparison vectors](vectors.json)
+
+Neither native platform's vectors have been executed under WI045.
 
 ## Evidence log
 
