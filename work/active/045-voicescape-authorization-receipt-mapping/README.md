@@ -1,13 +1,13 @@
 ---
 audience: maintainers and implementation agents
-status: proposed
+status: active
 last_verified: 2026-12-19
 source_of_truth: README.md; work-item.json
 ---
 
 # Work Item 045 — Voicescape Authorization-Object / Execution-Receipt Mapping
 
-**Status:** Proposed — no implementation authority until the operator accepts it.
+**Status:** Active — operator Jeremy Shows accepted the peer mapping and synthetic vector definition on 2026-12-19. Product implementation and a joint demo require separate acceptance.
 
 ## Intent
 
@@ -82,4 +82,4 @@ shipped service.
 
 | Evidence id | Criterion | What | Where |
 | --- | --- | --- | --- |
-| — | — | No evidence yet; item is proposed. | — |
+| — | — | No mapping evidence yet; item is active. | — |

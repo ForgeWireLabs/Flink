@@ -45,7 +45,7 @@
     "note": "Proposed peer-mapping item created before any mapping, implementation, or test execution begins. Proposed status carries no implementation authority until the operator accepts it."
   },
   "provenance": "concrete",
-  "status": "proposed",
+  "status": "active",
   "title": "Voicescape Authorization-Object / Execution-Receipt Mapping",
   "updated": "2026-12-19"
 }
